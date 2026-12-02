@@ -141,7 +141,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         sub: 'Developer platform and infrastructure',
       },
       'ACALL Inc.': { label: 'ACALL', sub: 'Contract work upgrading Rails' },
-      'Xtop Technology Inc.': {
+      'Xtop Technology K.K.': {
         label: 'Xtop Technology',
         sub: 'Migrating from on-premises to AWS',
       },
