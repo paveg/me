@@ -12,7 +12,7 @@ const buildMonth =
 
 type Repo = { html_url: string; description: string | null; fork: boolean };
 
-// 英語版の制作物の説明は、ビルドのたびにGitHubのリポジトリ説明から取る。取れなければYAMLの文のまま
+// 制作物の説明は、ビルドのたびにGitHubのリポジトリ説明から取る。取れなければYAMLの文のまま
 const fetchRepoDescriptions = async (): Promise<Record<string, string>> => {
   try {
     const token = process.env.GITHUB_TOKEN;
@@ -31,7 +31,7 @@ const fetchRepoDescriptions = async (): Promise<Record<string, string>> => {
         .map((repo) => [repo.html_url, repo.description!.trim()]),
     );
   } catch (error) {
-    console.warn(`Repository descriptions not fetched, using profile.en.yml: ${String(error)}`);
+    console.warn(`Repository descriptions not fetched, using profile YAML: ${String(error)}`);
     return {};
   }
 };

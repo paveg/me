@@ -16,7 +16,7 @@ export const getContent = (locale: Locale): { profile: PortfolioData; copy: Site
   return {
     profile: {
       ...profile,
-      projects: locale === 'en' ? withRepoDescriptions(projects, __REPO_DESCRIPTIONS__) : projects,
+      projects: withRepoDescriptions(projects, __REPO_DESCRIPTIONS__),
     },
     copy: siteCopy[locale],
   };
