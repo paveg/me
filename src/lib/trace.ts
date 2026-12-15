@@ -19,6 +19,7 @@ export type TraceRow = {
   technologies: string[];
   links: Link[];
   star: Star[];
+  highlights: string[];
 };
 
 const YEAR_MONTH = /^(\d{4})-(0[1-9]|1[0-2])$/;
@@ -62,7 +63,16 @@ const findLabel = (labels: Record<string, TraceLabel>, key: string | undefined):
 
 type RowSource = Pick<
   TraceRow,
-  'key' | 'kind' | 'start' | 'end' | 'role' | 'description' | 'technologies' | 'links' | 'star'
+  | 'key'
+  | 'kind'
+  | 'start'
+  | 'end'
+  | 'role'
+  | 'description'
+  | 'technologies'
+  | 'links'
+  | 'star'
+  | 'highlights'
 >;
 
 const toRow = (source: RowSource, label: TraceLabel, now: string, axis: Axis): TraceRow => {
@@ -103,6 +113,7 @@ export const buildTraceRows = (
           technologies: company.technologies ?? [],
           links: [],
           star: company.star ?? [],
+          highlights: company.highlights ?? [],
         },
         findLabel(labels, company.company),
         now,
@@ -123,6 +134,7 @@ export const buildTraceRows = (
             technologies: role.technologies ?? [],
             links: role.links ?? [],
             star: role.star ?? [],
+            highlights: role.highlights ?? [],
           },
           findLabel(labels, role.project),
           now,

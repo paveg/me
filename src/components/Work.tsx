@@ -13,6 +13,31 @@ const ProjectLinks = ({ project, copy }: { project: Project; copy: SiteCopy }) =
   </p>
 );
 
+const CompactList = ({
+  projects,
+  copy,
+  locale,
+}: {
+  projects: Project[];
+  copy: SiteCopy;
+  locale: Locale;
+}) => (
+  <ul className="work">
+    {projects.map((project) => (
+      <li key={project.name}>
+        <details>
+          <summary>
+            <h4>{project.name}</h4>
+            <span className="stack">{project.techStack.join(' · ')}</span>
+          </summary>
+          <p>{joinLines(project.description, locale)}</p>
+          <ProjectLinks project={project} copy={copy} />
+        </details>
+      </li>
+    ))}
+  </ul>
+);
+
 const ProjectList = ({
   projects,
   copy,
@@ -62,12 +87,11 @@ export const Work = ({
       {groups.map((group) => (
         <div key={group.heading} className="work-group">
           <h3>{group.heading}</h3>
-          <ProjectList
-            projects={group.items}
-            copy={copy}
-            locale={locale}
-            className={group.className}
-          />
+          {group.className === 'featured' ? (
+            <ProjectList projects={group.items} copy={copy} locale={locale} className="featured" />
+          ) : (
+            <CompactList projects={group.items} copy={copy} locale={locale} />
+          )}
         </div>
       ))}
     </section>

@@ -18,28 +18,19 @@ const TICK_STEP_YEARS = 2;
 
 type CustomProperties = CSSProperties & Record<`--${string}`, string>;
 
-const TraceDetail = ({ row, copy, locale }: { row: TraceRow; copy: SiteCopy; locale: Locale }) => {
+const TraceDetail = ({ row, locale }: { row: TraceRow; locale: Locale }) => {
   return (
     <div className="detail">
       <p className="meta">{row.role}</p>
-      <p>{joinLines(row.description, locale)}</p>
-      {row.star.map((star) => (
-        <dl className="star" key={star.situation}>
-          {(
-            [
-              [copy.ui.starSituation, star.situation],
-              [copy.ui.starTask, star.task],
-              [copy.ui.starAction, star.action],
-              [copy.ui.starResult, star.result],
-            ] as const
-          ).map(([label, text]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{joinLines(text, locale)}</dd>
-            </div>
+      {row.highlights.length > 0 ? (
+        <ul className="highlights">
+          {row.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
           ))}
-        </dl>
-      ))}
+        </ul>
+      ) : (
+        <p>{joinLines(row.description, locale)}</p>
+      )}
       {row.technologies.length > 0 && (
         <ul className="tags">
           {row.technologies.map((technology) => (
@@ -122,7 +113,7 @@ export const Trace = ({
                 </span>
               </span>
             </summary>
-            <TraceDetail row={row} copy={copy} locale={locale} />
+            <TraceDetail row={row} locale={locale} />
           </details>
         );
       })}

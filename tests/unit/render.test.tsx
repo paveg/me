@@ -107,7 +107,8 @@ test('ヒーローのGitHub・X・LinkedInのリンクはアイコンだけで�
     ['LinkedIn', 'https://www.linkedin.com/in/xpav'],
   ];
   for (const html of [ja, en]) {
-    const hero = html.slice(html.indexOf('class="hero"'), html.indexOf('</header>'));
+    const heroStart = html.indexOf('class="hero"');
+    const hero = html.slice(heroStart, html.indexOf('</header>', heroStart));
     const links = [
       ...hero.matchAll(/<a class="icon-link" href="([^"]+)" aria-label="([^"]+)">([\s\S]*?)<\/a>/g),
     ];
@@ -161,11 +162,16 @@ test('ヒーローの下に、各節へ飛ぶナビがある', () => {
   expect(nav.indexOf('href="#career"')).toBeLessThan(nav.indexOf('href="#contact"'));
 });
 
-test('経歴の詳細は、状況・役割・取り組み・成果の小見出しで分ける', () => {
-  for (const label of ['状況', '役割', '取り組み', '成果'])
-    expect(ja).toContain(`<dt>${label}</dt>`);
-  for (const label of ['Situation', 'Role', 'Action', 'Result'])
-    expect(en).toContain(`<dt>${label}</dt>`);
+test('経歴の詳細は、短い箇条書きで成果を示す', () => {
+  expect(ja).toContain('<ul class="highlights">');
+  expect(ja).toContain('<li>1,000名の税理士が使うサービスへ拡大。</li>');
+  expect(ja).not.toContain('<dt>状況</dt>');
+  expect(en).toContain('Grew it into a service used by 1,000 tax accountants.');
+});
+
+test('ヒーローに事実のチップを置く', () => {
+  expect(ja).toContain('<ul class="facts"><li>2015年からfreee</li>');
+  expect(en).toContain('<li>5 Hono OSS libraries</li>');
 });
 
 test('Workは主な3件を先に大きく出し、サイトとGitHubのリンクを分ける', () => {

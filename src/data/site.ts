@@ -5,6 +5,7 @@ export type TraceLabel = { label: string; sub: string };
 export type SiteCopy = {
   pitch: [string, string];
   title: string;
+  facts: string[];
   offers: { title: string; body: string }[];
   traceHint: string;
   traceLabels: Record<string, TraceLabel>;
@@ -25,11 +26,7 @@ export type SiteCopy = {
     | 'workPersonal'
     | 'workFeatured'
     | 'linkSite'
-    | 'sectionsNav'
-    | 'starSituation'
-    | 'starTask'
-    | 'starAction'
-    | 'starResult',
+    | 'sectionsNav',
     string
   >;
 };
@@ -52,6 +49,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       '成長するSaaSを10年以上、作っては作り直してきました。',
     ],
     title: 'Site Reliability Engineer / Platform Engineer / Tech Lead',
+    facts: ['2015年からfreee', 'SRE Tech Lead', 'HonoのOSS 5本'],
     offers: [
       {
         title: 'Kubernetes / EKS基盤とCI/CDの改善',
@@ -112,10 +110,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       workFeatured: '主な制作物',
       linkSite: 'サイト',
       sectionsNav: 'ページ内の節',
-      starSituation: '状況',
-      starTask: '役割',
-      starAction: '取り組み',
-      starResult: '成果',
     },
   },
   en: {
@@ -124,6 +118,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       'Over a decade of building, and rebuilding, a growing SaaS.',
     ],
     title: 'Site Reliability Engineer / Platform Engineer / Tech Lead',
+    facts: ['At freee since 2015', 'SRE Tech Lead', '5 Hono OSS libraries'],
     offers: [
       {
         title: 'Kubernetes / EKS platform and CI/CD improvements',
@@ -199,10 +194,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       workFeatured: 'Highlights',
       linkSite: 'Site',
       sectionsNav: 'Sections',
-      starSituation: 'Situation',
-      starTask: 'Role',
-      starAction: 'Action',
-      starResult: 'Result',
     },
   },
 };

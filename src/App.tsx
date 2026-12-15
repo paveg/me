@@ -3,6 +3,7 @@ import { getContent } from './data';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { Topbar } from './components/Topbar';
 import { IconSprite } from './components/IconSprite';
 import { Offers } from './components/Offers';
 import { Trace } from './components/Trace';
@@ -14,6 +15,7 @@ export const App = ({ locale }: { locale: Locale }) => {
   return (
     <>
       <IconSprite />
+      <Topbar copy={copy} />
       <main className="page">
         <Hero profile={profile.profile} copy={copy} locale={locale} />
         <Trace profile={profile} copy={copy} locale={locale} />

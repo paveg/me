@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { contacts, SECTION_IDS, siteCopy, type SiteCopy } from '../data/site';
+import { contacts, siteCopy, type SiteCopy } from '../data/site';
 import type { Profile } from '../data/types';
 import type { Locale } from '../entry-server';
 import { pagePath } from '../head';
@@ -15,15 +15,6 @@ const socialLinks = [
   { icon: 'x', label: 'X', href: contacts.x },
   { icon: 'linkedin', label: 'LinkedIn', href: contacts.linkedin },
 ] as const;
-
-const sectionLabel = (id: (typeof SECTION_IDS)[number], copy: SiteCopy): string =>
-  ({
-    career: copy.ui.traceHeading,
-    offers: copy.ui.offersHeading,
-    work: 'Work',
-    writing: 'Writing',
-    contact: 'Contact',
-  })[id];
 
 const splitAfterCommas = (line: string) => line.split(/(?<=、)/);
 
@@ -63,6 +54,11 @@ export const Hero = ({
           </Fragment>
         ))}
       </p>
+      <ul className="facts">
+        {copy.facts.map((fact) => (
+          <li key={fact}>{fact}</li>
+        ))}
+      </ul>
       <p className="pitch">
         {copy.pitch.map((line, index) => (
           <Fragment key={line}>
@@ -86,13 +82,6 @@ export const Hero = ({
           ))}
         </div>
       </div>
-      <nav className="sections" aria-label={copy.ui.sectionsNav}>
-        {SECTION_IDS.map((id) => (
-          <a key={id} href={`#${id}`}>
-            {sectionLabel(id, copy)}
-          </a>
-        ))}
-      </nav>
     </header>
   );
 };
