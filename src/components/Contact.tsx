@@ -1,13 +1,7 @@
-import { BLOG_URL, contacts, type SiteCopy } from '../data/site';
+import { contacts, type SiteCopy } from '../data/site';
 import { Icon } from './Icon';
 import { Phrased } from './Phrased';
-
-const links = [
-  { label: 'GitHub', href: contacts.github },
-  { label: 'X', href: contacts.x },
-  { label: 'LinkedIn', href: contacts.linkedin },
-  { label: 'funailog', href: BLOG_URL },
-] as const;
+import { SocialLinks } from './SocialLinks';
 
 export const Contact = ({ copy }: { copy: SiteCopy }) => {
   return (
@@ -16,18 +10,14 @@ export const Contact = ({ copy }: { copy: SiteCopy }) => {
       <p className="contact-lead">
         <Phrased text={copy.contactLead} />
       </p>
-      <a className="button" href={`mailto:${contacts.email}`}>
-        <Icon name="mail" />
-        {copy.ui.emailCta}
-      </a>
+      <div className="cta">
+        <a className="button" href={`mailto:${contacts.email}`}>
+          <Icon name="mail" />
+          {copy.ui.emailCta}
+        </a>
+        <SocialLinks />
+      </div>
       <p className="mail-address">{contacts.email}</p>
-      <p className="social-links">
-        {links.map((link) => (
-          <a key={link.label} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </p>
     </section>
   );
 };

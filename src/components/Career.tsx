@@ -18,22 +18,26 @@ export const Career = ({ profile, copy }: { profile: PortfolioData; copy: SiteCo
       <ol className="timeline">
         {rows.map((row) => (
           <li key={row.key} className={row.isOpen ? 'now' : undefined}>
-            <p className="when">{formatPeriod(row.start, row.end, copy.ui.present)}</p>
-            <h3>
-              {row.label}
-              <span className="sub">
-                <Phrased text={row.sub} />
-              </span>
-            </h3>
-            {row.highlights.length > 0 && (
-              <ul className="highlights">
-                {row.highlights.map((highlight) => (
-                  <li key={highlight}>
-                    <Phrased text={highlight} />
-                  </li>
-                ))}
-              </ul>
-            )}
+            <details open={row.isOpen}>
+              <summary>
+                <span className="when">{formatPeriod(row.start, row.end, copy.ui.present)}</span>
+                <h3>
+                  {row.label}
+                  <span className="sub">
+                    <Phrased text={row.sub} />
+                  </span>
+                </h3>
+              </summary>
+              {row.highlights.length > 0 && (
+                <ul className="highlights">
+                  {row.highlights.map((highlight) => (
+                    <li key={highlight}>
+                      <Phrased text={highlight} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </details>
           </li>
         ))}
       </ol>

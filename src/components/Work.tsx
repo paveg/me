@@ -1,7 +1,8 @@
 import { FEATURED_WORK, type SiteCopy } from '../data/site';
 import type { Project } from '../data/types';
 import type { Locale } from '../entry-server';
-import { joinLines } from '../lib/text';
+import { firstSentence, joinLines } from '../lib/text';
+import { Icon } from './Icon';
 import { Phrased } from './Phrased';
 
 const isFeatured = (project: Project) =>
@@ -26,16 +27,23 @@ export const Work = ({
       <ul className="featured">
         {featured.map((project) => (
           <li key={project.name}>
-            <p className="kind">
-              {project.type === 'oss' ? copy.ui.workOss : copy.ui.workPersonal}
-            </p>
-            <h3>{project.name}</h3>
+            <h3>
+              <a href={linkOf(project)}>{project.name}</a>
+              {project.url && project.repository && (
+                <a
+                  className="icon-link"
+                  href={project.repository}
+                  aria-label={`${project.name} GitHub`}
+                >
+                  <Icon name="github" />
+                </a>
+              )}
+              <span className="kind">
+                {project.type === 'oss' ? copy.ui.workOss : copy.ui.workPersonal}
+              </span>
+            </h3>
             <p>
-              <Phrased text={joinLines(project.description, locale)} />
-            </p>
-            <p className="project-links">
-              {project.url && <a href={project.url}>{copy.ui.linkSite}</a>}
-              {project.repository && <a href={project.repository}>GitHub</a>}
+              <Phrased text={firstSentence(joinLines(project.description, locale))} />
             </p>
           </li>
         ))}

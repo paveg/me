@@ -15,10 +15,12 @@ test('日本語の文は文節の切れ目にだけ改行の候補を置く', ()
   expect(css).toMatch(/p,\nli,\nh2,\nh3 \{\n  word-break: keep-all;/);
 });
 
-test('ヒーローの先頭にアイコンを置き、alt=""にする', () => {
-  expect(ja).toContain(
-    'class="hero" aria-label="Site Reliability Engineer / Platform Engineer / Tech Lead"><img class="avatar" src="/profile.jpg" alt=""',
-  );
+test('ヒーローの肩書きの横にアイコンを置き、alt=""にする', () => {
+  expect(ja).toContain('<div class="who"><img class="avatar" src="/profile.jpg" alt=""');
+});
+
+test('主な制作物の説明は1文、短すぎる1文には次の1文を添える', () => {
+  expect(ja).toContain('<p>Read it laterアプリ。AIを使ったセマンティック検索');
 });
 
 test('節が設計どおりの順に並ぶ', () => {
@@ -42,12 +44,13 @@ test('経歴は10件の縦のタイムラインで、新しい順に期間を文
     ja.indexOf('<ol class="timeline">'),
     ja.indexOf('</section>', ja.indexOf('<ol class="timeline">')),
   );
-  expect(timeline.match(/<p class="when">/g)).toHaveLength(10);
-  const periods = [...timeline.matchAll(/<p class="when">([^<]+)</g)].map((m) => m[1]);
+  expect(timeline.match(/<span class="when">/g)).toHaveLength(10);
+  const periods = [...timeline.matchAll(/<span class="when">([^<]+)</g)].map((m) => m[1]);
   expect(periods[0]).toBe('2026.06 – 現在');
   expect(periods.at(-1)).toBe('2015.04 – 2015.10');
   expect(periods).toContain('2019.07 – 2022.06');
-  expect(ja.match(/<li class="now">/g)).toHaveLength(2);
+  expect(ja.match(/<li class="now"><details open="">/g)).toHaveLength(2);
+  expect(timeline.match(/<details>/g)).toHaveLength(8);
 });
 
 test('価値提案と連絡先', () => {
@@ -94,19 +97,21 @@ test('freeeの入社は、同じ月に始まった役割の後に置く', () => 
   expect(timeline.indexOf('>freee<')).toBeLessThan(timeline.indexOf('>エクストップテクノロジー<'));
 });
 
-test('ヒーローはメールのボタンと、GitHub・X・LinkedInの文字のリンクを出す', () => {
+test('ヒーローとContactはメールのボタンと、GitHub・X・LinkedInのアイコンのリンクを並べる', () => {
   for (const html of [ja, en]) {
-    const heroStart = html.indexOf('class="hero"');
-    const hero = html.slice(heroStart, html.indexOf('</section>', heroStart));
-    expect(hero).toContain('class="button" href="mailto:pavegy@gmail.com"');
-    const links = [...hero.matchAll(/<a href="(https:[^"]+)">([^<]+)<\/a>/g)].map(
-      ([, href, label]) => [label, href],
-    );
-    expect(links).toEqual([
-      ['GitHub', 'https://github.com/paveg'],
-      ['X', 'https://x.com/paveg_'],
-      ['LinkedIn', 'https://www.linkedin.com/in/xpav'],
-    ]);
+    for (const marker of ['class="hero"', 'id="contact"']) {
+      const start = html.indexOf(marker);
+      const part = html.slice(start, html.indexOf('</section>', start));
+      expect(part).toContain('class="button" href="mailto:pavegy@gmail.com"');
+      const links = [
+        ...part.matchAll(/<a class="icon-link" href="([^"]+)" aria-label="([^"]+)">/g),
+      ].map(([, href, label]) => [label, href]);
+      expect(links).toEqual([
+        ['GitHub', 'https://github.com/paveg'],
+        ['X', 'https://x.com/paveg_'],
+        ['LinkedIn', 'https://www.linkedin.com/in/xpav'],
+      ]);
+    }
   }
 });
 
@@ -121,10 +126,15 @@ test('フッターのソースへのリンクはGitHubのアイコンとリポ�
   expect(en).not.toContain('Source code');
 });
 
-test('Workは主な3件に種類を添え、残りは名前のリンクを並べる', () => {
+test('Workは主な3件を名前のリンクと種類と1文で出し、残りは名前のリンクを並べる', () => {
   const work = ja.slice(ja.indexOf('id="work"'), ja.indexOf('id="offers"'));
-  expect(work).toContain('<p class="kind">OSS</p><h3>hono-problem-details</h3>');
-  expect(work).toContain('<p class="kind">個人開発</p><h3>Tuck</h3>');
+  expect(work).toContain(
+    '<h3><a href="https://github.com/paveg/hono-problem-details">hono-problem-details</a><span class="kind">OSS</span></h3><p>RFC 9457 Problem Details準拠のHono向けエラーレスポンスミドルウェア。</p>',
+  );
+  expect(work).toContain(
+    '<a class="icon-link" href="https://github.com/paveg/enginebay" aria-label="enginebay GitHub">',
+  );
+  expect(work).not.toContain('app.onError');
   const more = work.slice(work.indexOf('class="more-work"'));
   expect(more).toContain('ほかに：');
   expect(more).toContain('>hono-idempotency</a>');
