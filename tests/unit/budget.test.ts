@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 
 // pnpm buildの後に実行する（build-output.test.tsと同じ）
 // 2026-12-15の作り直しで経歴のアニメーションをやめ、ブラウザに送るJSはゼロになった
-const BUDGET = { js: 0, css: 8_000, font: 102_000, image: 13_200 };
+const BUDGET = { js: 0, css: 9_200, font: 102_000, image: 13_200 };
 
 const filesWithExtension = (dir: string, extension: string): string[] => {
   return readdirSync(dir, { recursive: true, encoding: 'utf8' })

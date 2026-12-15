@@ -8,6 +8,9 @@ import { Phrased } from './Phrased';
 const isFeatured = (project: Project) =>
   (FEATURED_WORK as readonly string[]).includes(project.name);
 
+const kindOf = (project: Project, copy: SiteCopy) =>
+  project.type === 'oss' ? copy.ui.workOss : copy.ui.workPersonal;
+
 const linkOf = (project: Project) => project.url ?? project.repository;
 
 export const Work = ({
@@ -38,9 +41,7 @@ export const Work = ({
                   <Icon name="github" />
                 </a>
               )}
-              <span className="kind">
-                {project.type === 'oss' ? copy.ui.workOss : copy.ui.workPersonal}
-              </span>
+              <span className="kind">{kindOf(project, copy)}</span>
             </h3>
             <p>
               <Phrased text={firstSentence(joinLines(project.description, locale))} />
@@ -48,15 +49,20 @@ export const Work = ({
           </li>
         ))}
       </ul>
-      <p className="more-work">
-        {copy.ui.workMore}
-        {rest.map((project, index) => (
-          <span key={project.name}>
-            {index > 0 && copy.ui.listSeparator}
-            <a href={linkOf(project)}>{project.name}</a>
-          </span>
+      <h3 className="shelf-heading">{copy.ui.workMore}</h3>
+      <ul className="shelf">
+        {rest.map((project) => (
+          <li key={project.name}>
+            <a className="shelf-name" href={linkOf(project)}>
+              {project.name}
+            </a>
+            <span className="kind">{kindOf(project, copy)}</span>
+            <p>
+              <Phrased text={firstSentence(joinLines(project.description, locale))} />
+            </p>
+          </li>
         ))}
-      </p>
+      </ul>
     </section>
   );
 };

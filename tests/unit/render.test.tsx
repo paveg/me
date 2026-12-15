@@ -126,7 +126,7 @@ test('フッターのソースへのリンクはGitHubのアイコンとリポ�
   expect(en).not.toContain('Source code');
 });
 
-test('Workは主な3件を名前のリンクと種類と1文で出し、残りは名前のリンクを並べる', () => {
+test('Workは主な3件を名前のリンクと種類と1文で出し、残りは横にスワイプするカードに並べる', () => {
   const work = ja.slice(ja.indexOf('id="work"'), ja.indexOf('id="offers"'));
   expect(work).toContain(
     '<h3><a href="https://github.com/paveg/hono-problem-details">hono-problem-details</a><span class="kind">OSS</span></h3><p>RFC 9457 Problem Details準拠のHono向けエラーレスポンスミドルウェア。</p>',
@@ -135,12 +135,16 @@ test('Workは主な3件を名前のリンクと種類と1文で出し、残り�
     '<a class="icon-link" href="https://github.com/paveg/enginebay" aria-label="enginebay GitHub">',
   );
   expect(work).not.toContain('app.onError');
-  const more = work.slice(work.indexOf('class="more-work"'));
-  expect(more).toContain('ほかに：');
-  expect(more).toContain('>hono-idempotency</a>');
-  expect(more).toContain('・<a href="https://github.com/paveg/dotfiles">dotfiles</a>');
-  expect(more).not.toContain('>Tuck<');
-  expect(en.slice(en.indexOf('class="more-work"'))).toContain('Also: ');
+  const shelf = work.slice(work.indexOf('<h3 class="shelf-heading">'));
+  expect(shelf).toContain('<h3 class="shelf-heading">ほかの制作物</h3><ul class="shelf">');
+  expect(shelf).toContain(
+    '<li><a class="shelf-name" href="https://github.com/paveg/dotfiles">dotfiles</a><span class="kind">',
+  );
+  expect(shelf.match(/<li>/g)).toHaveLength(11);
+  expect(shelf).not.toContain('>Tuck<');
+  expect(en).toContain('<h3 class="shelf-heading">More work</h3>');
+  const css = readFileSync('src/styles.css', 'utf8');
+  expect(css).toMatch(/\.shelf \{[^}]*scroll-snap-type: x mandatory;/);
 });
 
 test('肩書きは役割ごとに1行ずつ並べる', () => {
