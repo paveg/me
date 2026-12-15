@@ -158,7 +158,8 @@ section {
 p,
 li,
 h2,
-h3 {
+h3,
+h4 {
   word-break: keep-all;
   overflow-wrap: anywhere;
   text-wrap: pretty;
@@ -166,6 +167,7 @@ h3 {
 
 h2,
 h3,
+h4,
 .sub {
   text-wrap: balance;
 }
@@ -243,16 +245,38 @@ h2 {
   margin: 3rem 0 1rem;
 }
 
-h3 {
+h3,
+h4 {
   font-size: 0.9375rem;
   margin: 0;
+  line-height: 1.5;
+}
+
+.companies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--measure);
+}
+
+.company + .company {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.company h3 {
+  font-size: 1rem;
+}
+
+.company-head {
+  margin-bottom: 0.75rem;
 }
 
 .timeline {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: var(--measure);
 }
 
 .timeline > li {
@@ -260,7 +284,11 @@ h3 {
   padding: 0 0 0.75rem 1.75rem;
 }
 
-.timeline summary {
+.timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.career summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1.5rem;
   column-gap: 0.5rem;
@@ -269,34 +297,49 @@ h3 {
   padding: 0.125rem 0;
 }
 
-.timeline summary > * {
+.career summary > *,
+.company-head > * {
   grid-column: 1 / -1;
 }
 
-.timeline summary > .when {
+.career .head {
   grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
 }
 
-.timeline summary::after {
+.career .head .when {
+  margin-left: auto;
+  line-height: 1.5rem;
+}
+
+.company-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem;
+  column-gap: 0.5rem;
+}
+
+.career summary::after {
   content: '+';
   grid-column: 2;
   grid-row: 1;
-  align-self: start;
   text-align: center;
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.5rem;
 }
 
-.timeline details[open] > summary::after {
+.career details[open] > summary::after {
   content: '−';
 }
 
-.timeline summary::-webkit-details-marker {
+.career summary::-webkit-details-marker {
   display: none;
 }
 
-.timeline summary:focus-visible {
+.career summary:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -338,16 +381,7 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.timeline .when {
-  display: block;
-  line-height: 1.5rem;
-}
-
-.timeline h3 {
-  line-height: 1.5;
-}
-
-.timeline .sub {
+.career .sub {
   display: block;
   font-size: 0.875rem;
   line-height: 1.6;
@@ -355,6 +389,7 @@ h3 {
 }
 
 .highlights {
+  list-style: disc;
   margin: 0.25rem 0 0.5rem;
   padding-left: 1.1em;
   font-size: 0.875rem;
@@ -648,16 +683,16 @@ footer p {
     overflow-wrap: anywhere;
   }
 
-  .timeline > li {
+  .career li {
     break-inside: avoid;
   }
 
-  .timeline details::details-content {
+  .career details::details-content {
     content-visibility: visible;
     height: auto;
   }
 
-  .timeline summary::after {
+  .career summary::after {
     content: none;
   }
 }

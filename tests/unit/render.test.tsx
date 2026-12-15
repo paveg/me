@@ -12,7 +12,7 @@ test('日本語の文は文節の切れ目にだけ改行の候補を置く', ()
     '<p class="statement">プロダクトの<wbr/>設計から、<wbr/>それを<wbr/>動かす<wbr/>基盤まで。</p>',
   );
   const css = readFileSync('src/styles.css', 'utf8');
-  expect(css).toMatch(/p,\nli,\nh2,\nh3 \{\n  word-break: keep-all;/);
+  expect(css).toMatch(/p,\nli,\nh2,\nh3,\nh4 \{\n  word-break: keep-all;/);
 });
 
 test('ヒーローの肩書きの横にアイコンを置き、alt=""にする', () => {
@@ -39,18 +39,24 @@ test('節が設計どおりの順に並ぶ', () => {
   expect([...positions].sort((a, b) => a - b)).toEqual(positions);
 });
 
-test('経歴は10件の縦のタイムラインで、新しい順に期間を文字で出す', () => {
-  const timeline = ja.slice(
-    ja.indexOf('<ol class="timeline">'),
-    ja.indexOf('</section>', ja.indexOf('<ol class="timeline">')),
+test('経歴は会社ごとにまとめ、freeeの下に役割を新しい順に並べる', () => {
+  const career = ja.slice(
+    ja.indexOf('<ol class="companies">'),
+    ja.indexOf('</section>', ja.indexOf('id="career"')),
   );
-  expect(timeline.match(/<span class="when">/g)).toHaveLength(10);
-  const periods = [...timeline.matchAll(/<span class="when">([^<]+)</g)].map((m) => m[1]);
+  const companies = [...career.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
+  expect(companies).toEqual(['freee', 'ACALL', 'エクストップテクノロジー']);
+  expect(career).toMatch(
+    /<div class="company-head"><span class="head"><h3>freee<\/h3><span class="when">2015\.11 – 現在<\/span>/,
+  );
+  const roles = career.slice(career.indexOf('<ol class="timeline">'), career.indexOf('</ol>'));
+  const periods = [...roles.matchAll(/<span class="when">([^<]+)</g)].map((m) => m[1]);
+  expect(periods).toHaveLength(7);
   expect(periods[0]).toBe('2026.06 – 現在');
-  expect(periods.at(-1)).toBe('2015.04 – 2015.10');
-  expect(periods).toContain('2019.07 – 2022.06');
-  expect(ja.match(/<li class="now"><details open="">/g)).toHaveLength(2);
-  expect(timeline.match(/<details>/g)).toHaveLength(8);
+  expect(periods.at(-1)).toBe('2015.11 – 2019.06');
+  expect(career.match(/<li class="now"><details open="">/g)).toHaveLength(1);
+  expect(career.match(/<details>/g)).toHaveLength(8);
+  expect(career).toContain('<span class="when">2015.04 – 2015.10</span>');
 });
 
 test('価値提案と連絡先', () => {
@@ -89,12 +95,6 @@ test('印刷用のスタイルで固定バーとナビを外す', () => {
   const print = css.slice(css.indexOf('@media print'));
   expect(print).toContain('.sections');
   expect(print).toContain('position: static');
-});
-
-test('freeeの入社は、同じ月に始まった役割の後に置く', () => {
-  const timeline = ja.slice(ja.indexOf('<ol class="timeline">'));
-  expect(timeline.indexOf('>Software Engineer<')).toBeLessThan(timeline.indexOf('>freee<'));
-  expect(timeline.indexOf('>freee<')).toBeLessThan(timeline.indexOf('>エクストップテクノロジー<'));
 });
 
 test('ヒーローとContactはメールのボタンと、GitHub・X・LinkedInのアイコンのリンクを並べる', () => {
@@ -149,9 +149,9 @@ test('肩書きは役割ごとに1行ずつ並べる', () => {
   );
 });
 
-test('経歴の見出しは期間・役割・内容を別の行に分ける', () => {
+test('経歴の各項目は役割と期間を1行目、内容を2行目に置く', () => {
   expect(ja).toMatch(
-    /<summary><span class="when">[^<]+<\/span><h3>SRE \/ Tech Lead<\/h3><span class="sub">開発基盤と/,
+    /<summary><span class="head"><h4>SRE \/ Tech Lead<\/h4><span class="when">2026\.06 – 現在<\/span><\/span><span class="sub">開発基盤と/,
   );
 });
 

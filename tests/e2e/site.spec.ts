@@ -14,7 +14,7 @@ test('JS無効でも全節の本文と経歴が見える', async ({ browser }) =
   ]) {
     await expect(page.getByText(text, { exact: true }).first()).toBeVisible();
   }
-  await expect(page.locator('.timeline > li')).toHaveCount(10);
+  await expect(page.locator('.career .when')).toHaveCount(10);
   await expect(page.locator('.timeline .highlights').first()).toBeVisible();
 });
 
