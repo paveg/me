@@ -1,5 +1,4 @@
-import { contacts, SECTION_IDS, type SiteCopy } from '../data/site';
-import { Icon } from './Icon';
+import { SECTION_IDS, type SiteCopy } from '../data/site';
 
 const sectionLabel = (id: (typeof SECTION_IDS)[number], copy: SiteCopy): string =>
   ({
@@ -20,9 +19,6 @@ export const Topbar = ({ copy }: { copy: SiteCopy }) => {
           </a>
         ))}
       </nav>
-      <a className="icon-link" href={`mailto:${contacts.email}`} aria-label={copy.ui.emailCta}>
-        <Icon name="mail" />
-      </a>
     </header>
   );
 };

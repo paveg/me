@@ -54,11 +54,6 @@ export const Hero = ({
           </Fragment>
         ))}
       </p>
-      <ul className="facts">
-        {copy.facts.map((fact) => (
-          <li key={fact}>{fact}</li>
-        ))}
-      </ul>
       <p className="pitch">
         {copy.pitch.map((line, index) => (
           <Fragment key={line}>

@@ -5,7 +5,6 @@ export type TraceLabel = { label: string; sub: string };
 export type SiteCopy = {
   pitch: [string, string];
   title: string;
-  facts: string[];
   offers: { title: string; body: string }[];
   traceHint: string;
   traceLabels: Record<string, TraceLabel>;
@@ -49,7 +48,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       '成長するSaaSを10年以上、作っては作り直してきました。',
     ],
     title: 'Site Reliability Engineer / Platform Engineer / Tech Lead',
-    facts: ['2015年からfreee', 'SRE Tech Lead', 'HonoのOSS 5本'],
     offers: [
       {
         title: 'Kubernetes / EKS基盤とCI/CDの改善',
@@ -118,7 +116,6 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       'Over a decade of building, and rebuilding, a growing SaaS.',
     ],
     title: 'Site Reliability Engineer / Platform Engineer / Tech Lead',
-    facts: ['At freee since 2015', 'SRE Tech Lead', '5 Hono OSS libraries'],
     offers: [
       {
         title: 'Kubernetes / EKS platform and CI/CD improvements',

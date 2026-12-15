@@ -659,22 +659,6 @@ section {
   content: ' −';
 }
 
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.facts li {
-  padding: 0.125rem 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  font-size: 0.875rem;
-}
-
 .highlights {
   margin: 0 0 0.75rem;
   padding-left: 1.25em;
@@ -824,7 +808,6 @@ footer p {
   .sections {
     margin-left: 0;
     gap: 1rem;
-    mask-image: linear-gradient(to right, #000 85%, transparent);
   }
 
   .sections a {

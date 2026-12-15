@@ -140,7 +140,7 @@ test('WorkはOSSとプロダクトに分け、各項目に技術を添える', (
   expect(products).toBeGreaterThan(oss);
   expect(work.indexOf('hono-idempotency')).toBeGreaterThan(oss);
   expect(work.indexOf('hono-idempotency')).toBeLessThan(products);
-  expect(work.indexOf('devcard')).toBeGreaterThan(products);
+  expect(work.indexOf('DailyDose')).toBeGreaterThan(products);
   expect(work).toContain('Rust · axum · TypeScript');
   expect(en).toContain('<h3>Open source</h3>');
   expect(en).toContain('<h3>Side projects</h3>');
@@ -169,9 +169,10 @@ test('経歴の詳細は、短い箇条書きで成果を示す', () => {
   expect(en).toContain('Grew it into a service used by 1,000 tax accountants.');
 });
 
-test('ヒーローに事実のチップを置く', () => {
-  expect(ja).toContain('<ul class="facts"><li>2015年からfreee</li>');
-  expect(en).toContain('<li>5 Hono OSS libraries</li>');
+test('ヒーローは名前・肩書き・一文・連絡先だけのミニマルな構成にする', () => {
+  expect(ja).not.toContain('class="facts"');
+  expect(ja).not.toContain('devcard');
+  expect(en).not.toContain('devcard');
 });
 
 test('Workは主な3件を先に大きく出し、サイトとGitHubのリンクを分ける', () => {
