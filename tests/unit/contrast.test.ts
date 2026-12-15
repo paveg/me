@@ -33,9 +33,7 @@ test.each(['light', 'dark'])('%s: 本文は4.5:1以上、意味を持つ図形�
   const t = readTokens(theme);
   expect(contrast(t.ink!, t.paper!)).toBeGreaterThanOrEqual(4.5);
   expect(contrast(t.muted!, t.paper!)).toBeGreaterThanOrEqual(4.5);
-  for (const key of ['span', 'span-soft', 'open']) {
-    expect(contrast(t[key]!, t.paper!)).toBeGreaterThanOrEqual(3);
-  }
+  expect(contrast(t.span!, t.paper!)).toBeGreaterThanOrEqual(4.5);
 });
 
 test('ダークのトークンはライトと別の値を読んでいる', () => {

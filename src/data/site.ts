@@ -23,7 +23,8 @@ export type SiteCopy = {
     | 'traceHeading'
     | 'workOss'
     | 'workPersonal'
-    | 'workFeatured'
+    | 'workMore'
+    | 'listSeparator'
     | 'linkSite'
     | 'sectionsNav',
     string
@@ -105,7 +106,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       traceHeading: '経歴',
       workOss: 'OSS',
       workPersonal: '個人開発',
-      workFeatured: '主な制作物',
+      workMore: 'ほかに：',
+      listSeparator: '・',
       linkSite: 'サイト',
       sectionsNav: 'ページ内の節',
     },
@@ -188,7 +190,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       traceHeading: 'Career',
       workOss: 'Open source',
       workPersonal: 'Side projects',
-      workFeatured: 'Highlights',
+      workMore: 'Also: ',
+      listSeparator: ', ',
       linkSite: 'Site',
       sectionsNav: 'Sections',
     },
@@ -197,4 +200,4 @@ export const siteCopy: Record<Locale, SiteCopy> = {
 
 export const FEATURED_WORK = ['hono-problem-details', 'Tuck', 'enginebay'] as const;
 
-export const SECTION_IDS = ['career', 'offers', 'work', 'writing', 'contact'] as const;
+export const SECTION_IDS = ['career', 'work', 'offers', 'contact'] as const;
