@@ -18,18 +18,27 @@ const TICK_STEP_YEARS = 2;
 
 type CustomProperties = CSSProperties & Record<`--${string}`, string>;
 
-const TraceDetail = ({ row, locale }: { row: TraceRow; locale: Locale }) => {
+const TraceDetail = ({ row, copy, locale }: { row: TraceRow; copy: SiteCopy; locale: Locale }) => {
   return (
     <div className="detail">
       <p className="meta">{row.role}</p>
       <p>{joinLines(row.description, locale)}</p>
       {row.star.map((star) => (
-        <div className="star" key={star.situation}>
-          <p>{joinLines(star.situation, locale)}</p>
-          <p>{joinLines(star.task, locale)}</p>
-          <p>{joinLines(star.action, locale)}</p>
-          <p>{joinLines(star.result, locale)}</p>
-        </div>
+        <dl className="star" key={star.situation}>
+          {(
+            [
+              [copy.ui.starSituation, star.situation],
+              [copy.ui.starTask, star.task],
+              [copy.ui.starAction, star.action],
+              [copy.ui.starResult, star.result],
+            ] as const
+          ).map(([label, text]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{joinLines(text, locale)}</dd>
+            </div>
+          ))}
+        </dl>
       ))}
       {row.technologies.length > 0 && (
         <ul className="tags">
@@ -66,7 +75,7 @@ export const Trace = ({
   const gridStep = `${((TICK_STEP_YEARS / (axis.end - axis.start)) * 100).toFixed(2)}%`;
   const traceStyle: CustomProperties = { '--now': nowPercent, '--grid-step': gridStep };
   return (
-    <section className="trace" aria-labelledby="trace-heading" style={traceStyle}>
+    <section id="career" className="trace" aria-labelledby="trace-heading" style={traceStyle}>
       <h2 id="trace-heading">{copy.ui.traceHeading}</h2>
       <p className="trace-hint">{copy.traceHint}</p>
       <div className="axis" aria-hidden="true">
@@ -113,7 +122,7 @@ export const Trace = ({
                 </span>
               </span>
             </summary>
-            <TraceDetail row={row} locale={locale} />
+            <TraceDetail row={row} copy={copy} locale={locale} />
           </details>
         );
       })}

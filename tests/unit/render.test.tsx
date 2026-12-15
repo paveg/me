@@ -52,10 +52,10 @@ test('英語版は英語の価値提案を出す', () => {
 
 test('トレースの節に見出しを出し、節の名前にする', () => {
   expect(ja).toMatch(
-    /<section class="trace" aria-labelledby="trace-heading"[^>]*><h2 id="trace-heading">経歴<\/h2><p class="trace-hint"/,
+    /<section id="career" class="trace" aria-labelledby="trace-heading"[^>]*><h2 id="trace-heading">経歴<\/h2><p class="trace-hint"/,
   );
   expect(en).toMatch(
-    /<section class="trace" aria-labelledby="trace-heading"[^>]*><h2 id="trace-heading">Career<\/h2><p class="trace-hint"/,
+    /<section id="career" class="trace" aria-labelledby="trace-heading"[^>]*><h2 id="trace-heading">Career<\/h2><p class="trace-hint"/,
   );
 });
 
@@ -81,13 +81,13 @@ test('各行にspanの長さを書き、支援技術には読ませない', () =
 });
 
 test('「現在」の線の位置と文言', () => {
-  expect(ja).toMatch(/<section class="trace"[^>]*style="--now:\d+(\.\d+)?%;/);
+  expect(ja).toMatch(/<section id="career" class="trace"[^>]*style="--now:\d+(\.\d+)?%;/);
   expect(ja).toMatch(/class="now-label"[^>]*>現在</);
   expect(en).toMatch(/class="now-label"[^>]*>Now</);
 });
 
 test('目盛り線の間隔を軸と刻みから計算して書く', () => {
-  expect(ja).toMatch(/<section class="trace"[^>]*style="[^"]*--grid-step:16\.67%/);
+  expect(ja).toMatch(/<section id="career" class="trace"[^>]*style="[^"]*--grid-step:16\.67%/);
 });
 
 test('モバイルで隠す目盛りは2017・2021・2025だけ', () => {
@@ -137,9 +137,9 @@ test('WorkはOSSとプロダクトに分け、各項目に技術を添える', (
   const products = work.indexOf('<h3>個人開発</h3>');
   expect(oss).toBeGreaterThan(0);
   expect(products).toBeGreaterThan(oss);
-  expect(work.indexOf('hono-problem-details')).toBeGreaterThan(oss);
-  expect(work.indexOf('hono-problem-details')).toBeLessThan(products);
-  expect(work.indexOf('enginebay')).toBeGreaterThan(products);
+  expect(work.indexOf('hono-idempotency')).toBeGreaterThan(oss);
+  expect(work.indexOf('hono-idempotency')).toBeLessThan(products);
+  expect(work.indexOf('devcard')).toBeGreaterThan(products);
   expect(work).toContain('Rust · axum · TypeScript');
   expect(en).toContain('<h3>Open source</h3>');
   expect(en).toContain('<h3>Side projects</h3>');
@@ -147,4 +147,42 @@ test('WorkはOSSとプロダクトに分け、各項目に技術を添える', (
 
 test('肩書きは役割の途中で折り返さない', () => {
   expect(ja).toContain('<span>Platform Engineer</span>');
+});
+
+test('ヒーローの下に、各節へ飛ぶナビがある', () => {
+  const nav = ja.slice(
+    ja.indexOf('<nav class="sections"'),
+    ja.indexOf('</nav>', ja.indexOf('<nav class="sections"')),
+  );
+  for (const id of ['career', 'offers', 'work', 'writing', 'contact']) {
+    expect(nav).toContain(`href="#${id}"`);
+    expect(ja).toContain(`id="${id}"`);
+  }
+  expect(nav.indexOf('href="#career"')).toBeLessThan(nav.indexOf('href="#contact"'));
+});
+
+test('経歴の詳細は、状況・役割・取り組み・成果の小見出しで分ける', () => {
+  for (const label of ['状況', '役割', '取り組み', '成果'])
+    expect(ja).toContain(`<dt>${label}</dt>`);
+  for (const label of ['Situation', 'Role', 'Action', 'Result'])
+    expect(en).toContain(`<dt>${label}</dt>`);
+});
+
+test('Workは主な3件を先に大きく出し、サイトとGitHubのリンクを分ける', () => {
+  const work = ja.slice(ja.indexOf('id="work"'), ja.indexOf('id="writing"'));
+  const featured = work.slice(
+    work.indexOf('class="featured"'),
+    work.indexOf('</ul>', work.indexOf('class="featured"')),
+  );
+  for (const name of ['hono-problem-details', 'Tuck', 'enginebay'])
+    expect(featured).toContain(`>${name}<`);
+  expect(work.match(/>Tuck</g)).toHaveLength(1);
+  expect(work).toContain('href="https://enginebay.pavegy.workers.dev/ja/"');
+  expect(work).toContain('href="https://github.com/paveg/enginebay"');
+});
+
+test('Contactの冒頭に、相談を促す一文とメールのボタンがある', () => {
+  const contact = ja.slice(ja.indexOf('id="contact"'));
+  expect(contact.indexOf('class="button"')).toBeGreaterThan(0);
+  expect(contact.indexOf('class="button"')).toBeLessThan(contact.indexOf('<dl'));
 });

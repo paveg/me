@@ -1,15 +1,36 @@
-import type { SiteCopy } from '../data/site';
+import { FEATURED_WORK, type SiteCopy } from '../data/site';
 import type { Project } from '../data/types';
 import type { Locale } from '../entry-server';
 import { joinLines } from '../lib/text';
 
-const ProjectList = ({ projects, locale }: { projects: Project[]; locale: Locale }) => (
-  <ul className="work">
+const isFeatured = (project: Project) =>
+  (FEATURED_WORK as readonly string[]).includes(project.name);
+
+const ProjectLinks = ({ project, copy }: { project: Project; copy: SiteCopy }) => (
+  <p className="project-links">
+    {project.url && <a href={project.url}>{copy.ui.linkSite}</a>}
+    {project.repository && <a href={project.repository}>GitHub</a>}
+  </p>
+);
+
+const ProjectList = ({
+  projects,
+  copy,
+  locale,
+  className,
+}: {
+  projects: Project[];
+  copy: SiteCopy;
+  locale: Locale;
+  className: string;
+}) => (
+  <ul className={className}>
     {projects.map((project) => (
       <li key={project.name}>
-        <a href={project.url ?? project.repository}>{project.name}</a>
+        <h4>{project.name}</h4>
         <p className="stack">{project.techStack.join(' · ')}</p>
         <p>{joinLines(project.description, locale)}</p>
+        <ProjectLinks project={project} copy={copy} />
       </li>
     ))}
   </ul>
@@ -24,9 +45,16 @@ export const Work = ({
   copy: SiteCopy;
   locale: Locale;
 }) => {
+  const featured = FEATURED_WORK.flatMap((name) => projects.filter((p) => p.name === name));
+  const rest = projects.filter((p) => !isFeatured(p));
   const groups = [
-    { heading: copy.ui.workOss, items: projects.filter((p) => p.type === 'oss') },
-    { heading: copy.ui.workPersonal, items: projects.filter((p) => p.type !== 'oss') },
+    { heading: copy.ui.workFeatured, items: featured, className: 'featured' },
+    { heading: copy.ui.workOss, items: rest.filter((p) => p.type === 'oss'), className: 'work' },
+    {
+      heading: copy.ui.workPersonal,
+      items: rest.filter((p) => p.type !== 'oss'),
+      className: 'work',
+    },
   ].filter((group) => group.items.length > 0);
   return (
     <section id="work">
@@ -34,7 +62,12 @@ export const Work = ({
       {groups.map((group) => (
         <div key={group.heading} className="work-group">
           <h3>{group.heading}</h3>
-          <ProjectList projects={group.items} locale={locale} />
+          <ProjectList
+            projects={group.items}
+            copy={copy}
+            locale={locale}
+            className={group.className}
+          />
         </div>
       ))}
     </section>

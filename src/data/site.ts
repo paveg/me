@@ -11,6 +11,7 @@ export type SiteCopy = {
   writing: { year: number; date: string; title: string; media: string; url: string }[];
   moreWritingLabel: string;
   footerEducation: string;
+  contactLead: string;
   footerBuiltWith: string;
   sourceUrl: string;
   ui: Record<
@@ -21,7 +22,14 @@ export type SiteCopy = {
     | 'switchLanguage'
     | 'traceHeading'
     | 'workOss'
-    | 'workPersonal',
+    | 'workPersonal'
+    | 'workFeatured'
+    | 'linkSite'
+    | 'sectionsNav'
+    | 'starSituation'
+    | 'starTask'
+    | 'starAction'
+    | 'starResult',
     string
   >;
 };
@@ -87,6 +95,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       },
     ],
     moreWritingLabel: 'funailogで記事をもっと読む',
+    contactLead:
+      '基盤の改善、設計の相談、Webアプリの立ち上げなど、まずはメールで気軽にご連絡ください。',
     footerEducation: '専修大学 法学部 政治学科 卒業（2015）',
     footerBuiltWith: 'このサイトはClaude Codeで設計・実装しました。',
     sourceUrl,
@@ -99,6 +109,13 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       traceHeading: '経歴',
       workOss: 'OSS',
       workPersonal: '個人開発',
+      workFeatured: '主な制作物',
+      linkSite: 'サイト',
+      sectionsNav: 'ページ内の節',
+      starSituation: '状況',
+      starTask: '役割',
+      starAction: '取り組み',
+      starResult: '成果',
     },
   },
   en: {
@@ -165,6 +182,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       },
     ],
     moreWritingLabel: 'Read more articles on funailog',
+    contactLead:
+      'Platform work, design reviews or a new web app: send me an email and tell me what you have in mind.',
     footerEducation: 'Bachelor of Law (Political Science), Senshu University (2015)',
     footerBuiltWith: 'This site was designed and built with Claude Code.',
     sourceUrl,
@@ -177,6 +196,17 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       traceHeading: 'Career',
       workOss: 'Open source',
       workPersonal: 'Side projects',
+      workFeatured: 'Highlights',
+      linkSite: 'Site',
+      sectionsNav: 'Sections',
+      starSituation: 'Situation',
+      starTask: 'Role',
+      starAction: 'Action',
+      starResult: 'Result',
     },
   },
 };
+
+export const FEATURED_WORK = ['hono-problem-details', 'Tuck', 'enginebay'] as const;
+
+export const SECTION_IDS = ['career', 'offers', 'work', 'writing', 'contact'] as const;

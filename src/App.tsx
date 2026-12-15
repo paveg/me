@@ -20,7 +20,7 @@ export const App = ({ locale }: { locale: Locale }) => {
         <Offers copy={copy} />
         <Work projects={profile.projects} copy={copy} locale={locale} />
         <Writing copy={copy} />
-        <Contact />
+        <Contact copy={copy} />
         <Footer copy={copy} />
       </main>
     </>

@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 
 // pnpm buildの後に実行する（build-output.test.tsと同じ）
-const BUDGET = { js: 46_000, css: 9_000, font: 102_000, image: 13_200 };
+// CSSは節ナビ・経歴詳細の小見出し・Workの主な制作物の分だけ9KBから10KBへ上げた（2026-12-15）
+const BUDGET = { js: 46_000, css: 10_000, font: 102_000, image: 13_200 };
 
 const filesWithExtension = (dir: string, extension: string): string[] => {
   return readdirSync(dir, { recursive: true, encoding: 'utf8' })

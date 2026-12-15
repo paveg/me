@@ -1,4 +1,4 @@
-import { contacts } from '../data/site';
+import { contacts, type SiteCopy } from '../data/site';
 import { Icon } from './Icon';
 
 const handleOf = (url: string) => url.slice(url.lastIndexOf('/') + 1);
@@ -15,10 +15,15 @@ const entries = [
   },
 ] as const;
 
-export const Contact = () => {
+export const Contact = ({ copy }: { copy: SiteCopy }) => {
   return (
     <section id="contact" className="contact">
       <h2>Contact</h2>
+      <p className="contact-lead">{copy.contactLead}</p>
+      <a className="button" href={`mailto:${contacts.email}`}>
+        <Icon name="mail" />
+        {copy.ui.emailCta}
+      </a>
       <dl>
         {entries.map((entry) => (
           <div key={entry.label}>
