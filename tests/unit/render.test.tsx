@@ -3,8 +3,23 @@ import { renderToString } from 'react-dom/server';
 import { expect, test } from 'vitest';
 import { App } from '../../src/App';
 
-const ja = renderToString(<App locale="ja" />);
-const en = renderToString(<App locale="en" />);
+const rawJa = renderToString(<App locale="ja" />);
+const ja = rawJa.replaceAll('<wbr/>', '');
+const en = renderToString(<App locale="en" />).replaceAll('<wbr/>', '');
+
+test('日本語の文は文節の切れ目にだけ改行の候補を置く', () => {
+  expect(rawJa).toContain(
+    '<p class="statement">プロダクトの<wbr/>設計から、<wbr/>それを<wbr/>動かす<wbr/>基盤まで。</p>',
+  );
+  const css = readFileSync('src/styles.css', 'utf8');
+  expect(css).toMatch(/p,\nli,\nh2,\nh3 \{\n  word-break: keep-all;/);
+});
+
+test('ヒーローの先頭にアイコンを置き、alt=""にする', () => {
+  expect(ja).toContain(
+    'class="hero" aria-label="Site Reliability Engineer / Platform Engineer / Tech Lead"><img class="avatar" src="/profile.jpg" alt=""',
+  );
+});
 
 test('節が設計どおりの順に並ぶ', () => {
   const order = [
@@ -119,7 +134,7 @@ test('Workは主な3件に種類を添え、残りは名前のリンクを並べ
 });
 
 test('肩書きは役割の途中で折り返さない', () => {
-  expect(ja).toContain('<span>Platform Engineer</span>');
+  expect(ja).toContain('<span>Platform Engineer /</span> <span>Tech Lead</span>');
 });
 
 test('上のバーに、各節へ飛ぶナビと言語の切り替えがある', () => {

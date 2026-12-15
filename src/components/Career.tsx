@@ -1,6 +1,7 @@
 import type { SiteCopy } from '../data/site';
 import type { PortfolioData } from '../data/types';
 import { buildTraceRows, formatPeriod, type TraceRow } from '../lib/trace';
+import { Phrased } from './Phrased';
 
 const KIND_ORDER: Record<TraceRow['kind'], number> = { child: 0, other: 0, parent: 1 };
 
@@ -20,12 +21,16 @@ export const Career = ({ profile, copy }: { profile: PortfolioData; copy: SiteCo
             <p className="when">{formatPeriod(row.start, row.end, copy.ui.present)}</p>
             <h3>
               {row.label}
-              <span className="sub">{row.sub}</span>
+              <span className="sub">
+                <Phrased text={row.sub} />
+              </span>
             </h3>
             {row.highlights.length > 0 && (
               <ul className="highlights">
                 {row.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
+                  <li key={highlight}>
+                    <Phrased text={highlight} />
+                  </li>
                 ))}
               </ul>
             )}

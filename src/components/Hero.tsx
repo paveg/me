@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { contacts, type SiteCopy } from '../data/site';
 import { Icon } from './Icon';
+import { Phrased } from './Phrased';
 
 const socialLinks = [
   { label: 'GitHub', href: contacts.github },
@@ -10,15 +11,21 @@ const socialLinks = [
 
 export const Hero = ({ copy }: { copy: SiteCopy }) => {
   const [statement, lede] = copy.pitch;
+  const roles = copy.title.split(' / ');
   return (
     <section id="top" className="hero" aria-label={copy.title}>
-      <p className="statement">{statement}</p>
-      <p className="lede">{lede}</p>
+      <img className="avatar" src="/profile.jpg" alt="" width="64" height="64" />
+      <p className="statement">
+        <Phrased text={statement} />
+      </p>
+      <p className="lede">
+        <Phrased text={lede} />
+      </p>
       <p className="title">
-        {copy.title.split(' / ').map((role, index) => (
+        {roles.map((role, index) => (
           <Fragment key={role}>
-            {index > 0 && ' / '}
-            <span>{role}</span>
+            {index > 0 && ' '}
+            <span>{index < roles.length - 1 ? `${role} /` : role}</span>
           </Fragment>
         ))}
       </p>

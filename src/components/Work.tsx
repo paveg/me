@@ -2,6 +2,7 @@ import { FEATURED_WORK, type SiteCopy } from '../data/site';
 import type { Project } from '../data/types';
 import type { Locale } from '../entry-server';
 import { joinLines } from '../lib/text';
+import { Phrased } from './Phrased';
 
 const isFeatured = (project: Project) =>
   (FEATURED_WORK as readonly string[]).includes(project.name);
@@ -29,7 +30,9 @@ export const Work = ({
               {project.type === 'oss' ? copy.ui.workOss : copy.ui.workPersonal}
             </p>
             <h3>{project.name}</h3>
-            <p>{joinLines(project.description, locale)}</p>
+            <p>
+              <Phrased text={joinLines(project.description, locale)} />
+            </p>
             <p className="project-links">
               {project.url && <a href={project.url}>{copy.ui.linkSite}</a>}
               {project.repository && <a href={project.repository}>GitHub</a>}
