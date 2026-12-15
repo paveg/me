@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { contacts, type SiteCopy } from '../data/site';
 import { Icon } from './Icon';
 import { Phrased } from './Phrased';
@@ -17,14 +16,11 @@ export const Hero = ({ copy }: { copy: SiteCopy }) => {
       </p>
       <div className="who">
         <img className="avatar" src="/profile.jpg" alt="" width="48" height="48" />
-        <p className="title">
-          {roles.map((role, index) => (
-            <Fragment key={role}>
-              {index > 0 && ' '}
-              <span>{index < roles.length - 1 ? `${role} /` : role}</span>
-            </Fragment>
+        <ul className="roles">
+          {roles.map((role) => (
+            <li key={role}>{role}</li>
           ))}
-        </p>
+        </ul>
       </div>
       <div className="cta">
         <a className="button" href={`mailto:${contacts.email}`}>

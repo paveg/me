@@ -128,8 +128,13 @@ section {
   margin-top: 1.25rem;
 }
 
-.who .title {
+.roles {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .avatar {
@@ -159,20 +164,16 @@ h3 {
   text-wrap: pretty;
 }
 
-.title span {
-  display: inline-block;
+h2,
+h3,
+.sub {
+  text-wrap: balance;
 }
 
 .lede {
   margin: 1rem 0 0;
   font-size: 1rem;
   max-width: var(--measure);
-}
-
-.title {
-  margin: 0.75rem 0 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
 }
 
 .cta {
@@ -260,24 +261,39 @@ h3 {
 }
 
 .timeline summary {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem;
+  column-gap: 0.5rem;
   cursor: pointer;
   list-style: none;
   padding: 0.125rem 0;
 }
 
+.timeline summary > * {
+  grid-column: 1 / -1;
+}
+
+.timeline summary > .when {
+  grid-column: 1;
+}
+
+.timeline summary::after {
+  content: '+';
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.timeline details[open] > summary::after {
+  content: '−';
+}
+
 .timeline summary::-webkit-details-marker {
   display: none;
-}
-
-.timeline summary h3::after {
-  content: ' +';
-  color: var(--muted);
-  font-weight: 400;
-}
-
-.timeline details[open] summary h3::after {
-  content: ' −';
 }
 
 .timeline summary:focus-visible {
@@ -289,7 +305,7 @@ h3 {
   content: '';
   position: absolute;
   left: 0.25rem;
-  top: 0.55rem;
+  top: 0.6rem;
   width: 0.5625rem;
   height: 0.5625rem;
   border-radius: 50%;
@@ -322,10 +338,19 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.timeline h3 .sub {
-  margin-left: 0.5em;
-  font-weight: 400;
+.timeline .when {
+  display: block;
+  line-height: 1.5rem;
+}
+
+.timeline h3 {
+  line-height: 1.5;
+}
+
+.timeline .sub {
+  display: block;
   font-size: 0.875rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -632,7 +657,7 @@ footer p {
     height: auto;
   }
 
-  .timeline summary h3::after {
+  .timeline summary::after {
     content: none;
   }
 }

@@ -21,12 +21,10 @@ export const Career = ({ profile, copy }: { profile: PortfolioData; copy: SiteCo
             <details open={row.isOpen}>
               <summary>
                 <span className="when">{formatPeriod(row.start, row.end, copy.ui.present)}</span>
-                <h3>
-                  {row.label}
-                  <span className="sub">
-                    <Phrased text={row.sub} />
-                  </span>
-                </h3>
+                <h3>{row.label}</h3>
+                <span className="sub">
+                  <Phrased text={row.sub} />
+                </span>
               </summary>
               {row.highlights.length > 0 && (
                 <ul className="highlights">

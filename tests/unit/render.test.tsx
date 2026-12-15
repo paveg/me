@@ -143,8 +143,16 @@ test('Workは主な3件を名前のリンクと種類と1文で出し、残り�
   expect(en.slice(en.indexOf('class="more-work"'))).toContain('Also: ');
 });
 
-test('肩書きは役割の途中で折り返さない', () => {
-  expect(ja).toContain('<span>Platform Engineer /</span> <span>Tech Lead</span>');
+test('肩書きは役割ごとに1行ずつ並べる', () => {
+  expect(ja).toContain(
+    '<ul class="roles"><li>Site Reliability Engineer</li><li>Platform Engineer</li><li>Tech Lead</li></ul>',
+  );
+});
+
+test('経歴の見出しは期間・役割・内容を別の行に分ける', () => {
+  expect(ja).toMatch(
+    /<summary><span class="when">[^<]+<\/span><h3>SRE \/ Tech Lead<\/h3><span class="sub">開発基盤と/,
+  );
 });
 
 test('上のバーに、各節へ飛ぶナビと言語の切り替えがある', () => {
