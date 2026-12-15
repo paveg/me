@@ -1,37 +1,23 @@
-import { contacts } from '../data/site';
+import { contacts, type SiteCopy } from '../data/site';
 import { Icon } from './Icon';
+import { Phrased } from './Phrased';
+import { SocialLinks } from './SocialLinks';
 
-const handleOf = (url: string) => url.slice(url.lastIndexOf('/') + 1);
-
-const entries = [
-  { icon: 'mail', label: 'Email', href: `mailto:${contacts.email}`, text: contacts.email },
-  { icon: 'github', label: 'GitHub', href: contacts.github, text: handleOf(contacts.github) },
-  { icon: 'x', label: 'X', href: contacts.x, text: handleOf(contacts.x) },
-  {
-    icon: 'linkedin',
-    label: 'LinkedIn',
-    href: contacts.linkedin,
-    text: handleOf(contacts.linkedin),
-  },
-] as const;
-
-export const Contact = () => {
+export const Contact = ({ copy }: { copy: SiteCopy }) => {
   return (
-    <section id="contact" className="contact">
-      <h2>Contact</h2>
-      <dl>
-        {entries.map((entry) => (
-          <div key={entry.label}>
-            <dt>
-              <Icon name={entry.icon} />
-              {entry.label}
-            </dt>
-            <dd>
-              <a href={entry.href}>{entry.text}</a>
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <section id="contact" className="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p className="contact-lead">
+        <Phrased text={copy.contactLead} />
+      </p>
+      <div className="cta">
+        <a className="button" href={`mailto:${contacts.email}`}>
+          <Icon name="mail" />
+          {copy.ui.emailCta}
+        </a>
+        <SocialLinks />
+      </div>
+      <p className="mail-address">{contacts.email}</p>
     </section>
   );
 };

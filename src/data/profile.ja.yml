@@ -22,6 +22,8 @@ workExperience:
     period:
       start: '2015-11'
       end: null
+    highlights:
+      - '社員約100名の時期に入社。データ集約機能の開発から、テックリード・EM・アーキテクトを経て、現在はSRE。'
     description: |
       クラウド会計ソフトを提供するfreee株式会社に、2015年11月、社員約100名の時期に入社し、その後の成長期をエンジニアとして過ごしてきた。
       データ集約機能の開発からスタートし、テックリード、EM、アーキテクトを経て現在はSREとしてプラットフォームエンジニアリングに携わる。
@@ -44,6 +46,9 @@ workExperience:
           start: '2026-06'
           end: null
         project: DXチーム（Developer Experience）
+        highlights:
+          - 'DXチームでSREのテックリード。Kubernetes（EKS）・Istio・Karpenter・CI/CDを担当。'
+          - '可観測性とセルフサービス化を軸に、開発者体験を改善している。'
         description: |
           2026年6月にOrchestrationチームへ異動し、7月のチーム名改称でDXチーム（Developer Experience）となった。
           DXチームは、社内基盤を運用しながら開発生産性全体の向上を担う。
@@ -65,6 +70,9 @@ workExperience:
           start: '2025-01'
           end: '2026-05'
         project: 人事労務統合基盤
+        highlights:
+          - '立ち上げの半年はEM、その後アーキテクトとしてドメイン境界とサービス分割の戦略を定めた。'
+          - 'gRPC APIを再設計し、マイクロサービスのオーナーとして開発・運用まで担った。'
         description: |
           立ち上げ期（最初の約半年）はEMとしてチームを率い、その後アーキテクト/ICへ。
           gRPC APIの再設計とアプリケーションの責務境界の引き直しを軸に、マスタデータ分割・マイクロサービス設計を進めた。
@@ -81,31 +89,14 @@ workExperience:
           - Vite
           - Datadog
           - ArgoCD
-        star:
-          - situation: |
-              マルチプロダクト環境で、マスタデータと権限管理を
-              プロダクト横断で使える基盤として切り出す必要があった。
-              対象となる情報は複数の機能にまたがり、
-              各機能のオーナーチームとの調整が不可欠だった。
-            task: |
-              アーキテクトとしてドメイン境界の定義、技術戦略・ロードマップの策定を主導。
-              認証基盤チーム・各機能オーナーチーム・品質チーム・ビジネスサイドを横断した合意形成も担った。
-            action: |
-              PdMと壁打ちしながらドメイン境界を定義し、データの利用形態に基づいて分割単位を決定。
-              ビジネス制約（コスト・ROI）を踏まえ、論理的垂直分割によるトランザクション分離という
-              現実的なアーキテクチャを選定。並走する機能企画の変更に応じてロードマップを複数回再策定。
-              メイン業務はgRPC APIの再設計とアプリケーションの責務境界の引き直し。
-              実装フェーズに移行してからは特定マイクロサービスのオーナーシップを持ち、開発・運用を進めた。
-              ArgoCDによるGitOpsデプロイやクラスタアップグレードを含む運用タスクにも関与。
-              Datadog (APM / Logs / Infra) でのobservability運用も続けた。
-            result: |
-              各機能オーナーチームとの連携体制と段階的なサービス分割の技術戦略を確立し、新機能開発の生産性向上の基盤を整備。
-
       - role: Engineering Manager / Tech Lead
         period:
           start: '2024-07'
           end: '2024-12'
         project: 従業員ポータル
+        highlights:
+          - '日本・フィリピン混成チーム（4名＋QA2名）を企画段階から立ち上げ、6ヶ月で予定通りリリース。'
+          - '社外ツールを内製化してコストを削減し、SLI/SLOを定めた。'
         description: |
           何も決まっていない企画段階から、日本・フィリピン混成チーム（4名＋QA2名）をプレイングマネージャーとして立ち上げ。
           コーディングの4〜5割を担い、企画と並走しつつ6ヶ月でサービスをリリースした。
@@ -124,29 +115,14 @@ workExperience:
           - Kubernetes
           - Docker
           - Vite
-        star:
-          - situation: |
-              既存のfreee人事労務は管理者向けUIが中心で、従業員向けの体験は手薄だった。
-              従業員体験を改善する企画として従業員ポータルを開発。
-              社外ツールのタスク対応依頼機能のリプレースも目標としていた。
-              何も決まっていない状態から、新規チームを立ち上げる必要があった。
-            task: |
-              日本・フィリピン混成グローバルチーム（4名＋QA2名）のリードとして、
-              チーム運営、技術設計・アーキテクチャ策定、プロジェクト管理を担当。
-              コーディングの4〜5割を担うプレイングマネージャーとして、技術面のリードも兼務。
-            action: |
-              チーム運営は英語で行いながら、メンバーへの責任・権限移譲を重視。
-              SLI/SLO定義をメンバーに委任し、SREとの連携も任せることでチームの自律性を育てた。
-              OpenAPI Generator、Orval、TanStack QueryによるSchema駆動開発を推進。
-            result: |
-              企画と並走しながら、6ヶ月でのリリースを予定通り達成。
-              社外ツールのタスク対応依頼機能を内製化してコストを削減し、チームの品質指標（SLI/SLO）も確立した。
-
       - role: Engineering Manager / Tech Lead
         period:
           start: '2023-04'
           end: '2024-06'
         project: freee顧問先管理
+        highlights:
+          - '契約管理のデータモデルを刷新し、無停止マイグレーションで旧サービスを廃止。'
+          - '1,000名の税理士が使うサービスへ拡大。'
         description: |
           重要顧客セグメントである税理士向けの顧問先管理サービスにおいて、契約管理のデータモデル刷新（リモデリング）を主眼に置いた。
           旧顧問先管理のリモデリング・調整・クローズ対応から着手し、グローバルチームのプレイングマネージャーとしてβ版リリースまでを主導。
@@ -163,30 +139,13 @@ workExperience:
           - Kubernetes
           - Docker
           - Vite
-        star:
-          - situation: |
-              既存のfreee会計では一般事業所と税理士事務所の契約関係をユーザーステータスで管理していたが、
-              税理士が複数所属・複数契約するケースを正しく表現できるモデルへの刷新が求められていた。
-              過去に構想されたモデルを引き継ぎつつ、
-              マルチテナント前提の既存基盤にテナント横断の仕組みを導入する必要があった。
-            task: |
-              事業所と税理士事務所の間に「契約（contract）」エンティティを置く新データモデルを設計。
-              マイグレーションの失敗が重大な影響に直結する環境で、データを安全に移行することも課題だった。
-              2人リード体制のチームで、技術設計・プロジェクト管理・ステークホルダー調整を担当。
-            action: |
-              既存データを精査して移行方針を定め、無停止マイグレーションを完了。
-              他チームや事業部のステークホルダーと連携しながら技術面をリードした。
-              OpenAPI Generator、Orval、TanStack QueryによるSchema駆動のフロントエンド開発を推進し、
-              開発生産性を高めた。
-            result: |
-              旧顧問先サービスをリプレースし、1,000名の税理士が利用するサービスへ拡大。
-              旧サービスのフルリビルドを完遂してレガシーシステムを廃止し、チームメンバーの成長にもつなげた。
-
       - role: Senior Software Engineer / Tech Lead
         period:
           start: '2022-07'
           end: '2023-03'
         project: freeeデータ化サービス
+        highlights:
+          - 'グローバルチーム（7名）で日本固有の税務ドメインを設計し、2023年2月の正式版リリースに貢献。'
         description: |
           グローバルチームにて、紙の証憑をスキャンして仕訳データ化するサービスのテックリードを担当。
           日本固有の税務処理ドメインの設計に注力し、2023年2月の正式版リリースに貢献。
@@ -205,25 +164,14 @@ workExperience:
           - Kubernetes
           - Docker
           - Vite
-        star:
-          - situation: |
-              紙の証憑をスキャンして仕訳データ化するサービスにおいて、
-              日本固有の税務処理（消費税区分、勘定科目体系等）のドメイン設計が必要だった。
-              グローバルチームだったため、こうした税務知識を英語話者に正しく伝えることが課題だった。
-            task: |
-              テックリードとしてドメイン設計を主導し、チームが税務ドメインを理解した上で
-              開発を進められる環境を構築。
-            action: |
-              日本固有の税務処理をドメインモデルとして整理し、英語で共有・議論しながら設計を進めた。
-              ドメイン知識をドキュメント化し、チーム内に浸透させた。
-            result: |
-              グローバルチーム（7名）で日本固有の税務ドメインを扱う開発体制を確立し、2023年2月の正式版リリースに貢献。
-
       - role: Software Engineer / Tech Lead
         period:
           start: '2019-07'
           end: '2022-06'
         project: 資金調達freee / オファー型融資
+        highlights:
+          - '「資金調達freee」とオファー型融資の立ち上げをリードし、外部金融機関との連携基盤を作った。'
+          - 'サービスはクローズしたが、0→1の仮説検証と社外との調整を経験した。'
         description: |
           金融子会社にて、オンライン資金調達プラットフォーム「資金調達freee」の立ち上げをリード。
           オファー型融資の開発にも参画し、外部金融機関と仕様の認識合わせを重ねながら実装を進めた。
@@ -244,26 +192,14 @@ workExperience:
           - AWS Lambda
           - ECS
           - Docker
-        star:
-          - situation: |
-              金融子会社にてオファー型融資の開発に参画。
-              外部金融機関との連携を前提としつつ、新規プロダクトのプロトタイプ開発と
-              GTM検証を並行で進めるフェーズだった。
-            task: |
-              プラットフォームと新規プロダクトの開発・検証に貢献。
-              外部連携先との仕様調整・実装も推進。
-            action: |
-              金融機関固有の仕様への対応を進めつつ、
-              外部連携先との認識のずれを対話で埋めながら開発を前に進めた。
-              新規プロダクトについては、GTMに向けた顧客検証で仮説を確かめる作業にも携わった。
-            result: |
-              外部金融機関連携の基盤開発に貢献。新規プロダクトはサービス状況を踏まえクローズに至ったが、0→1の仮説検証と外部ステークホルダー調整の経験を蓄積。
-
       - role: Software Engineer
         period:
           start: '2015-11'
           end: '2019-06'
         project: データ集約機能
+        highlights:
+          - '大手金融機関とのAPI連携を、プロジェクトマネージャー兼開発者として複数実現。'
+          - '明細取得エンジンをマルチレイヤー構成へ作り直し、保守性と拡張性を上げた。'
         description: |
           金融機関とのAPI連携による明細取得機能の開発・運用に従事。複数の大手金融機関との連携プロジェクトに、プロジェクトマネージャー兼プレイヤーとして参画。
           アグリゲーションエンジンのリアーキテクチャにも参加し、マルチレイヤードアーキテクチャへの移行を推進。
@@ -285,30 +221,14 @@ workExperience:
           - CoffeeScript
           - MySQL
           - Selenium WebDriver
-        star:
-          - situation: |
-              銀行・クレジットカード会社等からAPI連携などで明細を取得する
-              データ集約機能では、大手金融機関とのAPI連携プロジェクトが複数並走していた。
-              また既存のアグリゲーションエンジンを、大規模化に合わせてアーキテクチャから見直した。
-            task: |
-              API連携プロジェクト（アメリカン・エキスプレス、三菱UFJ銀行、信用金庫、
-              GMOあおぞらネット銀行、JCB等）にプロジェクトマネージャー兼プレイヤーとして参画。
-              リアーキテクチャではクレジットカード明細のドメイン抽象化と
-              マルチレイヤードアーキテクチャの一部レイヤを担当。
-            action: |
-              大手金融機関との仕様調整・実装を進めながら、プロジェクト管理も担った。
-              リアーキテクチャではデータ取得・保存レイヤの設計・実装を担当し、
-              マルチレイヤード構成（タスクキック→データ取得→バックアップ→リトライ→パース→保存）
-              への移行を推進。
-            result: |
-              複数の大手金融機関とのAPI連携を実現し、マルチレイヤード化でアグリゲーションエンジンの保守性・拡張性も向上。
-
   # === 他社経験 ===
   - company: ACALL株式会社
     role: Application Engineer（業務委託）
     period:
       start: '2018-08'
       end: '2019-04'
+    highlights:
+      - 'Railsのアップグレードと、PaperclipからActiveStorageへの移行。'
     description: |
       業務委託としてRailsフレームワークのアップグレード、依存関係管理、PaperclipからActiveStorageへのマイグレーションを担当。
     technologies:
@@ -321,6 +241,8 @@ workExperience:
     period:
       start: '2015-04'
       end: '2015-10'
+    highlights:
+      - 'オンプレミスからAWSへのインフラ移行。'
     description: |
       オンプレミス環境からAWS（パブリッククラウド）へのインフラ移行プロジェクトに従事。
     technologies:
@@ -334,7 +256,9 @@ projects:
     period:
       start: '2026-01'
       end: null
-    description: RFC 9457 Problem Details準拠のHono向けエラーレスポンスミドルウェア。
+    description: |
+      RFC 9457 Problem Details準拠のHono向けエラーレスポンスミドルウェア。
+      app.onErrorに1行足すと、すべてのエラーがapplication/problem+jsonで返る。
     techStack:
       - Hono
       - TypeScript
@@ -346,8 +270,8 @@ projects:
       start: '2026-03'
       end: null
     description: |
-      Cloudflare Workersのrequest.cfプロパティを利用した
-      Hono向けアクセスコントロールミドルウェア。
+      Cloudflare Workersのrequest.cfを使ったHono向けアクセス制御ミドルウェア。
+      国・ASN単位のブロックとメンテナンスモードを宣言的に書ける。
     techStack:
       - Hono
       - TypeScript
@@ -372,11 +296,69 @@ projects:
     period:
       start: '2026-01'
       end: null
-    description: リクエストの重複実行を防ぐHono向け冪等性ミドルウェア。
+    description: |
+      Stripe方式のIdempotency-Keyに対応したHono向け冪等性ミドルウェア。
+      リトライ時は初回のレスポンスを返し、処理の二重実行を防ぐ。
+      ストアはメモリ、Redis、Cloudflare KV・D1・Durable Objects。
     techStack:
       - Hono
       - TypeScript
     repository: https://github.com/paveg/hono-idempotency
+
+  - name: hono-dpop
+    type: oss
+    period:
+      start: '2026-04'
+      end: null
+    description: |
+      DPoP（RFC 9449）のProofを検証するHono向けミドルウェア。
+      署名・htm・htu・iatの検証、jtiのリプレイ防止、アクセストークンとの鍵の紐付けを行う。
+    techStack:
+      - Hono
+      - TypeScript
+      - Web Crypto API
+    repository: https://github.com/paveg/hono-dpop
+
+  - name: axum-contract
+    type: oss
+    period:
+      start: '2026-12'
+      end: null
+    description: |
+      axum（Rust）向けの型付きバリデーションとRFC 9457 Problem Details。
+      エラーのtypeを1つの契約にまとめ、OpenAPI、TypeScriptの型、zod・valibotのスキーマを生成する。crates.ioで公開。
+    techStack:
+      - Rust
+      - axum
+      - TypeScript
+    repository: https://github.com/paveg/axum-contract
+
+  - name: blueprism
+    type: oss
+    period:
+      start: '2026-12'
+      end: null
+    description: |
+      Playwright向けの薄いページオブジェクトDSL。
+      要素はすべて素のLocatorのまま扱える。npmで公開。
+    techStack:
+      - TypeScript
+      - Playwright
+    url: https://paveg.github.io/blueprism/
+    repository: https://github.com/paveg/blueprism
+
+  - name: abx
+    type: oss
+    period:
+      start: '2026-11'
+      end: null
+    description: |
+      zshでfish風の略語展開を行うツール。Rust製で、Homebrewで配布。
+    techStack:
+      - Rust
+      - Zsh
+    url: https://paveg.github.io/abx/
+    repository: https://github.com/paveg/abx
 
   - name: Tuck
     type: personal
@@ -395,6 +377,23 @@ projects:
       - Valibot
     url: https://gettuck.app
 
+  - name: enginebay
+    type: personal
+    period:
+      start: '2026-12'
+      end: null
+    description: |
+      実在するエンジンの構造を、スクロールに合わせて図解するサイト。日本語と英語に対応。
+      エンジンはデータで定義し、図面と分解図はそのデータから描く。
+    techStack:
+      - React
+      - TypeScript
+      - Cloudflare Workers
+      - anime.js
+      - Valibot
+    url: https://enginebay.pavegy.workers.dev/ja/
+    repository: https://github.com/paveg/enginebay
+
   - name: funailog
     type: personal
     period:
@@ -409,21 +408,6 @@ projects:
       - Cloudflare Workers
     url: https://funailog.com
     repository: https://github.com/paveg/funailog
-
-  - name: devcard
-    type: personal
-    period:
-      start: '2025-12'
-      end: null
-    description: |
-      GitHubプロフィールからデベロッパーカードを生成するWebアプリ。
-      OGP画像としても利用可能。
-    techStack:
-      - Hono
-      - TypeScript
-      - Cloudflare Workers
-    url: https://devcard.pavegy.workers.dev/
-    repository: https://github.com/paveg/devcard
 
   - name: DailyDose
     type: personal
@@ -455,18 +439,19 @@ projects:
       - Android
     url: https://attain-app.com/lp
 
-  - name: dots
+  - name: dotfiles
     type: personal
     period:
-      start: '2020-01'
+      start: '2026-11'
       end: null
-    description: chezmoiで管理する個人の開発環境設定。
+    description: |
+      NixでmacOSとWSL2の開発環境を1コマンドで組み立てるdotfiles。
+      コーディングエージェントと同じツールを使える構成にし、ブートストラップはCIとTLA+で検証している。
     techStack:
-      - chezmoi
-      - Neovim
-      - Lua
+      - Nix
       - Zsh
-    repository: https://github.com/paveg/dots
+      - TLA+
+    repository: https://github.com/paveg/dotfiles
 
   - name: BIBGEN
     type: personal

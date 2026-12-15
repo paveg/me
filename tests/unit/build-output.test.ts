@@ -4,13 +4,13 @@ import { expect, test } from 'vitest';
 test('日本語ページがprerenderされている', () => {
   const html = readFileSync('dist/client/index.html', 'utf8');
   expect(html).toContain('<html lang="ja"');
-  expect(html).toContain('Ryota Ikezawa</h1>');
+  expect(html).toMatch(/<h1[^>]*><a href="#top">Ryota Ikezawa<\/a><\/h1>/);
 });
 
 test('英語ページが/en/index.htmlにprerenderされている', () => {
   const html = readFileSync('dist/client/en/index.html', 'utf8');
   expect(html).toContain('<html lang="en"');
-  expect(html).toContain('Ryota Ikezawa</h1>');
+  expect(html).toMatch(/<h1[^>]*><a href="#top">Ryota Ikezawa<\/a><\/h1>/);
 });
 
 test('404ページはサイトのCSSを読み、日英それぞれのトップへ戻れる', () => {

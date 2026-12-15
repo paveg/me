@@ -1,11 +1,12 @@
 import type { Locale } from './entry-server';
 import { getContent } from './data';
+import { Career } from './components/Career';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { IconSprite } from './components/IconSprite';
 import { Offers } from './components/Offers';
-import { Trace } from './components/Trace';
+import { Topbar } from './components/Topbar';
 import { Work } from './components/Work';
 import { Writing } from './components/Writing';
 
@@ -14,14 +15,17 @@ export const App = ({ locale }: { locale: Locale }) => {
   return (
     <>
       <IconSprite />
+      <Topbar name={profile.profile.name} copy={copy} locale={locale} />
       <main className="page">
-        <Hero profile={profile.profile} copy={copy} locale={locale} />
-        <Trace profile={profile} copy={copy} locale={locale} />
-        <Offers copy={copy} />
-        <Work projects={profile.projects} locale={locale} />
-        <Writing copy={copy} />
-        <Contact />
-        <Footer copy={copy} />
+        <Hero copy={copy} />
+        <div className="body">
+          <Career profile={profile} copy={copy} />
+          <Work projects={profile.projects} copy={copy} locale={locale} />
+          <Offers copy={copy} />
+          <Writing copy={copy} />
+          <Contact copy={copy} />
+          <Footer copy={copy} />
+        </div>
       </main>
     </>
   );
