@@ -46,7 +46,14 @@ export const Hero = ({
         <img className="avatar" src="/profile.jpg" alt="" width="96" height="96" />
         <h1 className="name">{profile.name}</h1>
       </div>
-      <p className="title">{copy.title}</p>
+      <p className="title">
+        {copy.title.split(' / ').map((role, index) => (
+          <Fragment key={role}>
+            {index > 0 && ' / '}
+            <span>{role}</span>
+          </Fragment>
+        ))}
+      </p>
       <p className="pitch">
         {copy.pitch.map((line, index) => (
           <Fragment key={line}>

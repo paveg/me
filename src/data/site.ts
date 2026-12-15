@@ -14,7 +14,14 @@ export type SiteCopy = {
   footerBuiltWith: string;
   sourceUrl: string;
   ui: Record<
-    'emailCta' | 'offersHeading' | 'present' | 'now' | 'switchLanguage' | 'traceHeading',
+    | 'emailCta'
+    | 'offersHeading'
+    | 'present'
+    | 'now'
+    | 'switchLanguage'
+    | 'traceHeading'
+    | 'workOss'
+    | 'workPersonal',
     string
   >;
 };
@@ -90,6 +97,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       now: '現在',
       switchLanguage: 'English',
       traceHeading: '経歴',
+      workOss: 'OSS',
+      workPersonal: '個人開発',
     },
   },
   en: {
@@ -166,6 +175,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       now: 'Now',
       switchLanguage: '日本語',
       traceHeading: 'Career',
+      workOss: 'Open source',
+      workPersonal: 'Side projects',
     },
   },
 };

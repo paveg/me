@@ -18,7 +18,7 @@ export const App = ({ locale }: { locale: Locale }) => {
         <Hero profile={profile.profile} copy={copy} locale={locale} />
         <Trace profile={profile} copy={copy} locale={locale} />
         <Offers copy={copy} />
-        <Work projects={profile.projects} locale={locale} />
+        <Work projects={profile.projects} copy={copy} locale={locale} />
         <Writing copy={copy} />
         <Contact />
         <Footer copy={copy} />

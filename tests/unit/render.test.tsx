@@ -130,3 +130,21 @@ test('フッターのソースへのリンクはGitHubのアイコンとリポ�
   expect(ja).not.toContain('ソースコード');
   expect(en).not.toContain('Source code');
 });
+
+test('WorkはOSSとプロダクトに分け、各項目に技術を添える', () => {
+  const work = ja.slice(ja.indexOf('id="work"'), ja.indexOf('id="writing"'));
+  const oss = work.indexOf('<h3>OSS</h3>');
+  const products = work.indexOf('<h3>個人開発</h3>');
+  expect(oss).toBeGreaterThan(0);
+  expect(products).toBeGreaterThan(oss);
+  expect(work.indexOf('hono-problem-details')).toBeGreaterThan(oss);
+  expect(work.indexOf('hono-problem-details')).toBeLessThan(products);
+  expect(work.indexOf('enginebay')).toBeGreaterThan(products);
+  expect(work).toContain('Rust · axum · TypeScript');
+  expect(en).toContain('<h3>Open source</h3>');
+  expect(en).toContain('<h3>Side projects</h3>');
+});
+
+test('肩書きは役割の途中で折り返さない', () => {
+  expect(ja).toContain('<span>Platform Engineer</span>');
+});
