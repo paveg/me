@@ -83,6 +83,13 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     },
     writing: [
       {
+        year: 2026,
+        date: '2026-12-16',
+        title: 'EKSのマルチテナント基盤へ、約100のクラスタをまとめる中で分かったこと',
+        media: 'freee Developers Hub',
+        url: 'https://developers.freee.co.jp/entry/consolidating-eks-clusters-into-multi-tenant-platform',
+      },
+      {
         year: 2023,
         date: '2023-12-11',
         title: 'グローバルチーム開発での経験とその取り組み',
@@ -165,6 +172,13 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       },
     },
     writing: [
+      {
+        year: 2026,
+        date: '2026-12-16',
+        title: 'What we learned consolidating about 100 EKS clusters into a multi-tenant platform',
+        media: 'freee Developers Hub',
+        url: 'https://developers.freee.co.jp/entry/consolidating-eks-clusters-into-multi-tenant-platform',
+      },
       {
         year: 2023,
         date: '2023-12-11',
