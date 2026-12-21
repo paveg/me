@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { renderToString } from 'react-dom/server';
 import { expect, test } from 'vitest';
 import { App } from '../../src/App';
+import { contributions } from '../../src/data/contributions';
 
 const rawJa = renderToString(<App locale="ja" />);
 const ja = rawJa.replaceAll('<wbr/>', '');
@@ -135,8 +136,9 @@ test('Workは主な3件を名前のリンクと種類と1文で出し、残り�
     '<a class="icon-link" href="https://github.com/paveg/enginebay" aria-label="enginebay GitHub">',
   );
   expect(work).not.toContain('app.onError');
-  const shelf = work.slice(work.indexOf('<h3 class="shelf-heading">'));
-  expect(shelf).toContain('<h3 class="shelf-heading">ほかの制作物</h3><ul class="shelf">');
+  expect(work).toContain('<h3 class="shelf-heading">ほかの制作物</h3><ul class="shelf">');
+  const start = work.indexOf('<ul class="shelf">');
+  const shelf = work.slice(start, work.indexOf('</ul>', start));
   expect(shelf).toContain(
     '<li><a class="shelf-name" href="https://github.com/paveg/dotfiles">dotfiles</a><span class="kind">',
   );
@@ -146,6 +148,31 @@ test('Workは主な3件を名前のリンクと種類と1文で出し、残り�
   const css = readFileSync('src/styles.css', 'utf8');
   expect(css).toMatch(/\.shelf \{[^}]*scroll-snap-type: x mandatory;/);
 });
+
+for (const [locale, html, heading] of [
+  ['ja', ja, '主なOSSへの貢献'],
+  ['en', en, 'Selected OSS contributions'],
+] as const) {
+  test(`${locale}: WorkにOSSへの貢献を5件、PRへのリンクと説明付きで出す`, () => {
+    const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="offers"'));
+    expect(work).toContain(
+      `</ul><h3 class="shelf-heading">${heading}</h3><ul class="contributions">`,
+    );
+    const start = work.indexOf('<ul class="contributions">');
+    const list = work.slice(start, work.indexOf('</ul>', start));
+    expect(list.match(/<li>/g)).toHaveLength(5);
+    const links = [
+      ...list.matchAll(/href="(https:\/\/github\.com\/[\w-]+\/[\w.-]+\/pull\/[1-9]\d*)"/g),
+    ];
+    expect(new Set(links.map((match) => match[1])).size).toBe(5);
+    for (const { repo, number, summary } of contributions) {
+      expect(summary[locale].trim()).not.toBe('');
+      expect(list).toContain(
+        `<li><a href="https://github.com/${repo}/pull/${number}">${repo}#${number}</a><p>${summary[locale]}</p></li>`,
+      );
+    }
+  });
+}
 
 test('肩書きは役割ごとに1行ずつ並べる', () => {
   expect(ja).toContain(

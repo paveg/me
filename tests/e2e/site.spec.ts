@@ -38,6 +38,21 @@ test('コンソールにエラーが出ない', async ({ page }) => {
 });
 
 for (const path of ['/', '/en/']) {
+  test(`${path}: スマホとPCで制作物から各PRへTabキーで移動できる`, async ({ page }) => {
+    await page.goto(path);
+    const links = page.locator('.contributions a');
+    await expect(links).toHaveCount(5);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.locator('.shelf a').last().focus();
+      for (const link of await links.all()) {
+        await page.keyboard.press('Tab');
+        await expect(link).toBeFocused();
+        await expect(link).toBeInViewport({ ratio: 1 });
+      }
+    }
+  });
+
   test(`${path}: axeの違反がゼロ`, async ({ page }) => {
     await page.goto(path);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
