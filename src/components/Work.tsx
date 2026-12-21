@@ -1,3 +1,4 @@
+import { contributions } from '../data/contributions';
 import { FEATURED_WORK, type SiteCopy } from '../data/site';
 import type { Project } from '../data/types';
 import type { Locale } from '../entry-server';
@@ -59,6 +60,17 @@ export const Work = ({
             <span className="kind">{kindOf(project, copy)}</span>
             <p>
               <Phrased text={firstSentence(joinLines(project.description, locale))} />
+            </p>
+          </li>
+        ))}
+      </ul>
+      <h3 className="shelf-heading">{copy.ui.workContributions}</h3>
+      <ul className="contributions">
+        {contributions.map(({ repo, number, summary }) => (
+          <li key={`${repo}#${number}`}>
+            <a href={`https://github.com/${repo}/pull/${number}`}>{`${repo}#${number}`}</a>
+            <p>
+              <Phrased text={summary[locale]} />
             </p>
           </li>
         ))}

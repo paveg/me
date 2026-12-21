@@ -511,6 +511,7 @@ h4 {
   color: var(--muted);
 }
 
+.contributions,
 .offer {
   list-style: none;
   padding: 0;
@@ -525,6 +526,7 @@ h4 {
   font-size: 0.9375rem;
 }
 
+.contributions p,
 .offer p {
   margin: 0.25rem 0 0;
   font-size: 0.875rem;

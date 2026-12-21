@@ -24,6 +24,7 @@ export type SiteCopy = {
     | 'workOss'
     | 'workPersonal'
     | 'workMore'
+    | 'workContributions'
     | 'linkSite'
     | 'sectionsNav',
     string
@@ -113,6 +114,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       workOss: 'OSS',
       workPersonal: '個人開発',
       workMore: 'ほかの制作物',
+      workContributions: '主なOSSへの貢献',
       linkSite: 'サイト',
       sectionsNav: 'ページ内の節',
     },
@@ -203,6 +205,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       workOss: 'Open source',
       workPersonal: 'Side projects',
       workMore: 'More work',
+      workContributions: 'Selected OSS contributions',
       linkSite: 'Site',
       sectionsNav: 'Sections',
     },
